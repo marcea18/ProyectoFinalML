@@ -48,3 +48,16 @@ for i, col in enumerate(cols_num):
     ax[i].set_title(col)
 
 plt.show()
+
+# Errores tipográficos en variables categóricas
+cols_cat= ['Country', 'Code', '% of World', 'Density(km2)']
+
+fig, ax = plt.subplots(nrows=4, ncols=1, figsize=(5,30))
+fig.subplots_adjust(hspace=1)
+
+for i, col in enumerate(cols_cat):
+    sns.countplot(x=col, data=data, ax=ax[i])
+    ax[i].set_title(col)
+    ax[i].set_xticklabels(ax[i].get_xticklabels(),rotation=30)
+
+plt.show()
