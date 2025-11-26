@@ -28,3 +28,11 @@ for col in cols_cat:
 
 # Validar las columnas numéricas
 print(data.describe())
+
+
+#Filas repetidas
+
+print(f'Tamaño del set antes de eliminar las filas repetidas: {data.shape}')
+data.drop_duplicates(inplace=True)
+print(f'Tamaño dell set despues de eliminar las filas repetidas:  {data.shape}')
+
