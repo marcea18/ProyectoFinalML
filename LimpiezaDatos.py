@@ -36,3 +36,15 @@ print(f'Tamaño del set antes de eliminar las filas repetidas: {data.shape}')
 data.drop_duplicates(inplace=True)
 print(f'Tamaño dell set despues de eliminar las filas repetidas:  {data.shape}')
 
+#Generar gráficas individuales pues las vbles numéricas están en rangos diferentes (Outliers)
+
+cols_num = ['Calling Code', 'Year', 'CO2 emission (Tons)', 'Population(2022)', 'Area']
+
+fig, ax = plt.subplots(nrows=5, ncols=1, figsize=(8,30))
+fig.subplots_adjust(hspace=0.5)
+
+for i, col in enumerate(cols_num):
+    sns.boxplot(x=col, data=data, ax=ax[i])
+    ax[i].set_title(col)
+
+plt.show()
