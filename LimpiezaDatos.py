@@ -20,5 +20,11 @@ data.info()
 data.dropna(inplace=True)
 data.info()
 
+# Conteo de los niveles en las diferentes columnas categóricas
+cols_cat = ['Country', 'Code', '% of World', 'Density(km2)']
 
+for col in cols_cat:
+    print(f'Columna {col}: {data[col].nunique()} subniveles')
 
+# Validar las columnas numéricas
+print(data.describe())
