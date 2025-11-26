@@ -61,3 +61,6 @@ for i, col in enumerate(cols_cat):
     ax[i].set_xticklabels(ax[i].get_xticklabels(),rotation=30)
 
 plt.show()
+
+PATH = "Dataset/datos_clean.csv"
+data.to_csv(PATH, index=False)
